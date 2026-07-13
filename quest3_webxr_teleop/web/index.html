@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08131a">
+  <title>Quest 3 · UR5e 遥操</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="overlay">
+    <header>
+      <div>
+        <p class="eyebrow">WEBXR / MOVEIT SERVO</p>
+        <h1>Quest 3 · UR5e</h1>
+      </div>
+      <span id="connectionBadge" class="badge offline">未连接</span>
+    </header>
+
+    <section class="card primary">
+      <div class="status-grid">
+        <div><span>安全上下文</span><strong id="secureState">检测中</strong></div>
+        <div><span>WebXR</span><strong id="xrState">检测中</strong></div>
+        <div><span>手柄</span><strong id="trackingState">未跟踪</strong></div>
+        <div><span>Deadman</span><strong id="triggerState">0.00</strong></div>
+      </div>
+      <label for="wsUrl">Bridge 地址</label>
+      <div class="row">
+        <input id="wsUrl" spellcheck="false" autocomplete="off">
+        <button id="connectButton">连接</button>
+      </div>
+      <div class="row action-row">
+        <button id="enterXrButton" class="accent">进入 VR</button>
+        <button id="armButton" class="safe" disabled>使能</button>
+        <button id="estopButton" class="danger">急停</button>
+      </div>
+      <button id="resetEstopButton" class="ghost">复位软件急停</button>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>速度</h2>
+        <output id="gainValue">25%</output>
+      </div>
+      <input id="gainSlider" type="range" min="5" max="100" value="25" step="5">
+      <p class="hint">按住所选手柄 Trigger 才会运动；每次松开都会重新锚定，避免跳变。</p>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>六方向点动</h2>
+        <select id="handSelect" aria-label="控制手">
+          <option value="right" selected>右手柄</option>
+          <option value="left">左手柄</option>
+        </select>
+      </div>
+      <div class="jog-grid">
+        <button class="jog" data-axis="x" data-sign="1">X+</button>
+        <button class="jog" data-axis="z" data-sign="1">Z+</button>
+        <button class="jog" data-axis="y" data-sign="1">Y+</button>
+        <button class="jog" data-axis="x" data-sign="-1">X−</button>
+        <button class="jog" data-axis="z" data-sign="-1">Z−</button>
+        <button class="jog" data-axis="y" data-sign="-1">Y−</button>
+      </div>
+    </section>
+
+    <section class="card telemetry">
+      <h2>实时状态</h2>
+      <pre id="telemetry">等待连接…</pre>
+      <p id="message" role="status">先连接 Bridge，然后进入 VR。</p>
+    </section>
+  </main>
+  <canvas id="xrCanvas"></canvas>
+  <script src="/app.js?v=20260710-vrbuttons" defer></script>
+</body>
+</html>

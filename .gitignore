@@ -1,0 +1,21 @@
+# ROS 2 workspace outputs
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local tooling
+.vscode/
+.vs/
+.idea/
+*.swp
+
+# Generated credentials and local runtime files
+*.pem
+*.key
+*.log

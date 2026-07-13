@@ -1,0 +1,17 @@
+quest3_webxr_teleop:
+  ros__parameters:
+    server_host: "0.0.0.0"
+    server_port: 8443
+    certfile: ""
+    keyfile: ""
+    command_topic: "/servo_node/delta_twist_cmds"
+    frame_id: "base_link"
+    hand: "right"
+    publish_rate: 50.0
+    watchdog_timeout: 0.2
+    trigger_threshold: 0.5
+    max_linear_speed: 0.08
+    max_angular_speed: 0.3
+    linear_scale: 1.0
+    angular_scale: 1.0
+    smoothing: 0.35
