@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08131a">
+  <title>Quest 3 · UR5e 遥操</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="overlay">
+    <header>
+      <div>
+        <p class="eyebrow">WEBXR / MOVEIT SERVO</p>
+        <h1>Quest 3 · UR5e</h1>
+      </div>
+      <span id="connectionBadge" class="badge offline">未连接</span>
+    </header>
+
+    <section class="card primary">
+      <div class="status-grid">
+        <div><span>安全上下文</span><strong id="secureState">检测中</strong></div>
+        <div><span>WebXR</span><strong id="xrState">检测中</strong></div>
+        <div><span>手柄</span><strong id="trackingState">未跟踪</strong></div>
+        <div><span>Deadman/下方</span><strong id="triggerState">0.00</strong></div>
+        <div><span>夹爪/上方</span><strong id="gripperState">开</strong></div>
+        <div><span>基座标定</span><strong id="baseYawState">0/3</strong></div>
+      </div>
+      <label for="wsUrl">Bridge 地址</label>
+      <div class="row">
+        <input id="wsUrl" spellcheck="false" autocomplete="off">
+        <button id="connectButton">连接</button>
+      </div>
+      <div class="row action-row">
+        <button id="enterXrButton" class="accent">进入采集</button>
+        <button id="armButton" class="safe" disabled>使能</button>
+        <button id="estopButton" class="danger">急停</button>
+      </div>
+      <button id="resetEstopButton" class="ghost">复位软件急停</button>
+      <button id="calibrateBaseButton" class="ghost">采集标定点</button>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>速度</h2>
+        <output id="gainValue">25%</output>
+      </div>
+      <input id="gainSlider" type="range" min="5" max="100" value="25" step="5">
+      <p class="hint">VR 内未使能状态下按右摇杆 3 次：base 原点、+X 点、+Y 点。下方 Grip/Squeeze 控制运动，上方 Trigger 控制夹爪。</p>
+    </section>
+
+    <section class="card capture-card">
+      <div class="section-title">
+        <h2>LeRobot 采集</h2>
+        <strong id="lerobotState">未加载</strong>
+      </div>
+      <div class="camera-shell">
+        <img id="cameraPreview" alt="RealSense camera preview">
+        <span id="cameraState">相机等待中</span>
+      </div>
+      <label for="promptInput">Prompt</label>
+      <input id="promptInput" type="text" value="pick and place" autocomplete="off">
+      <div class="dataset-grid">
+        <label for="datasetRoot">Root</label>
+        <input id="datasetRoot" type="text" value="/home/robot/quest_ur5e_ws/lerobot_datasets" autocomplete="off">
+        <label for="repoId">Repo ID</label>
+        <input id="repoId" type="text" value="local/quest3_ur5e" autocomplete="off">
+      </div>
+      <label for="readyActionUrl">Ready 动作 URL</label>
+      <input id="readyActionUrl" type="text" placeholder="可选，例如 http://127.0.0.1:5000/ready" autocomplete="off">
+      <div class="capture-actions">
+        <button id="createDatasetButton">创建数据集</button>
+        <button id="loadDatasetButton">加载数据集</button>
+        <button id="readyPoseButton">Move Ready</button>
+        <button id="startCaptureButton" class="accent">启动采集</button>
+        <button id="saveEpisodeButton" class="safe">保存</button>
+        <button id="discardEpisodeButton" class="danger">丢弃</button>
+        <button id="nextEpisodeButton" class="safe">继续下一条</button>
+        <button id="markSuccessButton">success</button>
+        <button id="markFailButton" class="danger">fail</button>
+        <button id="stopCaptureButton" class="ghost">结束采集</button>
+        <button id="exportDatasetButton" class="ghost">导出数据集</button>
+      </div>
+      <pre id="datasetTelemetry">等待采集系统状态…</pre>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <h2>六方向点动</h2>
+        <select id="handSelect" aria-label="控制手">
+          <option value="right" selected>右手柄</option>
+          <option value="left">左手柄</option>
+        </select>
+      </div>
+      <div class="jog-grid">
+        <button class="jog" data-axis="x" data-sign="1">X+</button>
+        <button class="jog" data-axis="z" data-sign="1">Z+</button>
+        <button class="jog" data-axis="y" data-sign="1">Y+</button>
+        <button class="jog" data-axis="x" data-sign="-1">X−</button>
+        <button class="jog" data-axis="z" data-sign="-1">Z−</button>
+        <button class="jog" data-axis="y" data-sign="-1">Y−</button>
+      </div>
+    </section>
+
+    <section class="card telemetry">
+      <h2>实时状态</h2>
+      <pre id="telemetry">等待连接…</pre>
+      <p id="message" role="status">先连接 Bridge，然后进入 VR。</p>
+      <pre id="eventLog">log ready</pre>
+    </section>
+  </main>
+  <section id="captureHud" aria-label="采集控制">
+    <div class="hud-top">
+      <div>
+        <strong id="hudCaptureState">待采集</strong>
+        <span id="hudFrameState">0 frames</span>
+      </div>
+      <button id="hudExitButton">退出</button>
+    </div>
+    <img id="hudCameraPreview" alt="camera preview">
+    <div class="hud-actions">
+      <button id="hudReadyButton">Ready</button>
+      <button id="hudArmButton">使能</button>
+      <button id="hudCalibrateButton">标定</button>
+      <button id="hudStartButton" class="accent">开始</button>
+      <button id="hudSaveButton" class="safe">保存</button>
+      <button id="hudDiscardButton" class="danger">丢弃</button>
+      <button id="hudNextButton" class="safe">下一条</button>
+      <button id="hudStopButton">结束</button>
+      <button id="hudEstopButton" class="danger">急停</button>
+      <button id="hudResetEstopButton">复位</button>
+    </div>
+    <p id="hudHint">A Ready · B 开始 · Grip 遥操 · Trigger 夹爪</p>
+  </section>
+  <canvas id="xrCanvas"></canvas>
+  <script src="/app.js?v=20260715-capture-hud" defer></script>
+</body>
+</html>
